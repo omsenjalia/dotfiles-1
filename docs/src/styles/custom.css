@@ -1,0 +1,58 @@
+@layer starlight, catppuccin, oled;
+
+/* --palette-* custom properties, written from self.lib.palette by the nix build */
+@import "./palette.css";
+
+/* the nix build subsets these into public/fonts */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@layer oled {
+  :root {
+    --sl-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --garden-serif: "Fraunces", ui-serif, Georgia, serif;
+  }
+
+  /* oledpuccin: mocha text and accents over true black, stepping up to
+     surface and raised. scoped to dark, since this layer outranks the light
+     theme's own values whatever their specificity */
+  :root[data-theme="dark"] {
+    --sl-color-black: var(--palette-base);
+    --sl-color-gray-7: var(--palette-surface);
+    --sl-color-gray-6: var(--palette-surfaceRaised);
+    --sl-color-gray-5: var(--palette-border);
+    --sl-color-hairline: var(--palette-border);
+    --sl-color-hairline-light: var(--palette-borderStrong);
+    --sl-color-hairline-shade: var(--palette-surface);
+  }
+
+  /* serif for titles only, everything else stays Inter */
+  h1#_top,
+  .hero h1,
+  .site-title,
+  .card .title {
+    font-family: var(--garden-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+}
