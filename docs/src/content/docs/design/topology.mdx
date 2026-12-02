@@ -1,0 +1,34 @@
+---
+title: Topology
+description: An overview of the systems and module layout used in this flake.
+---
+
+import { Image } from "astro:assets";
+import topology from "../../../assets/topology.webp";
+import { Content as Systems } from "../../../generated/systems.md";
+
+## Systems
+
+Every host is declared in
+[`systems/fleet.toml`](https://github.com/isabelroses/dotfiles/blob/main/systems/fleet.toml);
+see [Adding systems](/guides/adding-systems/). This table is generated from
+it on every docs build, and each host has a page with what it runs. The
+[services](/services/) page lists everything across the fleet.
+
+<Systems />
+
+## Modules
+
+- [flake](https://github.com/isabelroses/dotfiles/tree/main/modules/flake/) - modules used to build the flake outputs
+- [generic](https://github.com/isabelroses/dotfiles/tree/main/modules/generic/) - modules intended to work with any module system (e.g. home-manager, nix-darwin, etc.)
+- [nixos](https://github.com/isabelroses/dotfiles/tree/main/modules/nixos/) - modules that work on NixOS
+- [base](https://github.com/isabelroses/dotfiles/tree/main/modules/base/) - modules that work on either NixOS or macOS
+- [darwin](https://github.com/isabelroses/dotfiles/tree/main/modules/darwin/) - modules that work on macOS
+- [home](https://github.com/isabelroses/dotfiles/tree/main/modules/home/) - modules used to configure home-manager
+- [iso](https://github.com/isabelroses/dotfiles/tree/main/modules/iso/) - modules used to build ISOs
+
+## Diagram
+
+Drawn from `fleet.toml` on every docs build by `nix build .#topology`.
+
+<Image src={topology} alt="A topology diagram of the flake" />

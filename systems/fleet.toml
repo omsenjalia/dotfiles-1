@@ -1,0 +1,182 @@
+# facts about every host, and the garden.services each one runs. every host
+# reads all of this, so no host has to evaluate another to learn about it.
+# anything that needs nix (config, lib, pkgs) stays in systems/<host>/default.nix
+
+[amaterasu]
+description = "A powerful desktop dual booting Windows 11"
+location = "home"
+tailnetIp = "100.88.249.103"
+wakeOnLan = "enp4s0"
+
+[amaterasu.profiles]
+graphical.enable = true
+workstation.enable = true
+gaming.enable = true
+
+[amaterasu.device]
+cpu = "intel"
+gpu = "nvidia"
+keyboard = "us"
+capabilities = { tpm = true, bluetooth = true, yubikey = true }
+monitors.DP-1 = { hz = 144, position = "1920x0" }
+monitors.DP-2 = { hz = 144, position = "0x0" }
+
+[amaterasu.system]
+# boot.secureBoot = true
+boot.loader = "systemd-boot"
+bluetooth.enable = true
+printing.enable = false
+emulation.enable = true
+networking.useRouterDns = true
+security.auditd.enable = true
+# register the key with pamu2fcfg into ~/.config/Yubico/u2f_keys before rebuilding
+# security.u2f.enable = true
+# security.ssh.tpmHostKeys = { enable = true, fallbackHostKeys = true }
+
+[amity]
+# ubuntu on oracle, so the flake doesn't build it. it joins the fleet over
+# tailscale and runs its own exporters, which prometheus scrapes
+description = "An Oracle server the flake doesn't build; it runs docker services and joins the tailnet"
+class = "unmanaged"
+arch = "aarch64"
+ipv4 = "143.47.240.116"
+tailnetIp = "100.98.147.89"
+docker = true
+
+# what it runs in docker, for the docs and topology
+[amity.services]
+cloudflared.enable = true
+cobalt.enable = true
+fluent-bit.enable = true
+linkwarden.enable = true
+pufferpanel.enable = true
+umami.enable = true
+
+[freyja]
+description = "A small computer I picked up, now my media and monitoring server"
+location = "home"
+tailnetIp = "100.69.230.34"
+wakeOnLan = "enp6s0"
+# behind a home NAT
+relay = { via = "minerva", services = ["grafana", "immich", "jellyfin"] }
+
+[freyja.profiles]
+server.enable = true
+headless.enable = true
+
+[freyja.device]
+cpu = "amd"
+gpu = "nvidia"
+capabilities.tpm = true
+
+[freyja.system]
+boot.loader = "systemd-boot"
+networking.useRouterDns = true
+
+[freyja.services]
+arr.enable = true
+borgbackup.enable = true
+grafana = { enable = true, host = "0.0.0.0" }
+immich = { enable = true, host = "0.0.0.0" }
+jellyfin.enable = true
+lethe = { enable = true, host = "0.0.0.0" }
+loki = { enable = true, host = "0.0.0.0" }
+postgresql.enable = true
+prometheus = { enable = true, host = "0.0.0.0" }
+
+[freyja.services.home-assistant]
+enable = true
+radio = "/dev/serial/by-id/usb-SONOFF_SONOFF_Dongle_Plus_MG24_a8ad9d6a37a1ef11b4e1976661ce3355-if00-port0"
+
+[isis]
+description = "An UpCloud server for monitoring tgirl.cloud services"
+tailnetIp = "100.117.185.89"
+
+[isis.profiles]
+headless.enable = true
+server.enable = true
+upcloud.enable = true
+
+[isis.device]
+# AMD EPYC 9575F, no gpu
+cpu = "vm-amd"
+
+[isis.services]
+gatus = { enable = true, isPersonal = false }
+nginx = { enable = true, domain = "tgirl.cloud" }
+
+[lilith]
+description = "An ISO image of my NixOS configuration, used to install NixOS on new systems"
+class = "iso"
+
+[minerva]
+description = "The original server, hosting most of my personal services"
+ipv4 = "91.107.198.173"
+tailnetIp = "100.92.18.61"
+ipv6 = "2a01:4f8:c012:2f67::1"
+
+[minerva.profiles]
+headless.enable = true
+server.enable = true
+hetzner.enable = true
+
+[minerva.device]
+# AMD EPYC-Rome, no gpu
+cpu = "vm-amd"
+
+[minerva.services]
+blahaj.enable = true
+borgbackup.enable = true
+isabelroses-website.enable = true
+kanidm.enable = true
+mailserver.enable = true
+quoteit.enable = true
+vaultwarden.enable = true
+# web
+nginx.enable = true
+# dev
+atuin.enable = true
+forgejo.enable = true
+snot.enable = true
+wakapi.enable = true
+# social
+matrix.enable = true
+nixpkgs-prs-bot = { enable = true, bsky.enable = true }
+tranquil.enable = true
+# databases
+postgresql.enable = true
+redis.enable = true
+
+[skadi]
+description = "Oracle free server, mostly used for the PDS and aarch64 builds"
+# ampere altra, aarch64
+arch = "aarch64"
+ipv4 = "10.0.0.11"
+ipv6 = "2603:c020:c011:9c00:0:c069:1ff7:1ff3"
+tailnetIp = "100.110.118.65"
+
+[skadi.profiles]
+headless.enable = true
+server.enable = true
+oracle.enable = true
+
+[skadi.system]
+boot = { loader = "systemd-boot", initrd.tweaks.enable = false }
+
+[skadi.services]
+gatus.enable = true
+nginx.enable = true
+pds.enable = true
+piper.enable = true
+
+[tatsumaki]
+description = "A MacBook Air, given to me by uni, almost exclusively used at uni"
+location = "roaming"
+tailnetIp = "100.122.131.85"
+arch = "aarch64"
+class = "darwin"
+
+[tatsumaki.profiles]
+laptop.enable = true
+graphical.enable = true
+workstation.enable = true
